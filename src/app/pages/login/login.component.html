@@ -1,0 +1,23 @@
+<div style="max-width: 360px; margin: 40px auto;">
+  <h2>Login</h2>
+
+  <div *ngIf="error" style="color: red; margin-bottom: 10px;">
+    {{ error }}
+  </div>
+
+  <div style="display: grid; gap: 10px;">
+    <label>
+      Username
+      <input [(ngModel)]="username" />
+    </label>
+
+    <label>
+      Password
+      <input type="password" [(ngModel)]="password" />
+    </label>
+
+    <button (click)="submit()" [disabled]="loading">
+      {{ loading ? 'Signing in...' : 'Sign in' }}
+    </button>
+  </div>
+</div>

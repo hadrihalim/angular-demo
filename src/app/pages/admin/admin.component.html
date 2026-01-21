@@ -1,0 +1,16 @@
+<div style="max-width: 800px; margin: 40px auto;">
+  <h2>Admin</h2>
+
+  <p *ngIf="auth.user">
+    Logged in as: <b>{{ auth.user.username }}</b>
+  </p>
+
+  <div style="display: flex; gap: 10px; margin: 10px 0;">
+    <button (click)="load()">Load protected data</button>
+    <button (click)="logout()">Logout</button>
+  </div>
+
+  <div *ngIf="error" style="color: red;">{{ error }}</div>
+
+  <pre *ngIf="data">{{ data | json }}</pre>
+</div>
